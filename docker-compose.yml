@@ -1,0 +1,75 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: kiwi_db
+    environment:
+      POSTGRES_USER: kiwi_user
+      POSTGRES_PASSWORD: kiwi_pass
+      POSTGRES_DB: kiwi_logistic_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    networks:
+      - kiwi_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kiwi_user -d kiwi_logistic_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kiwi_backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: kiwi_user
+      DB_PASSWORD: kiwi_pass
+      DB_NAME: kiwi_logistic_db
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - kiwi_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: kiwi_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - kiwi_network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: kiwi_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@kiwi.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - kiwi_network
+
+volumes:
+  postgres_data:
+
+networks:
+  kiwi_network:
+    driver: bridge
