@@ -1,8 +1,9 @@
 require('dotenv').config();
-//console.log(process.env.PORT);
 
 const express = require('express');
 const app = express();
+
+app.use(express.json());
 
 //Import routers
 const healthRouter = require('./routes/health');
@@ -27,5 +28,8 @@ app.use((err, req, res, next) => {
     res.status(500).json({ message: 'something went wrong' });
 });
 
-const PORT = process.env.PORT || 4001;
-app.listen(PORT);
+//Pluggin listen PORTS
+const authPORT = process.env.PORT || 4001;
+app.listen(authPORT, () => {
+    console.log(`auth-service running on http://localhost:${authPORT}`)
+});
