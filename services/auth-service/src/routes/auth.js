@@ -2,8 +2,10 @@
 const express = require('express');
 const router = express.Router();
 
-router.get('/auth', (req, res, next) => {
-    res.json({ message: 'The very first Kiwi logistic is built!' });
+router.post('/login', (req, res) => {
+    const { email, password } = req.body;
+    console.log(email, password);
+    res.status(200).json({ message: 'login received', email });
 });
 
 module.exports = router;

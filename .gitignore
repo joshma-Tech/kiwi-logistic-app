@@ -27,3 +27,7 @@ build/
 
 # Docker
 *.pid
+
+# Postman local workspace files
+.postman/
+postman/
