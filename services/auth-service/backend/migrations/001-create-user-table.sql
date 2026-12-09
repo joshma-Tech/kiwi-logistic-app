@@ -1,5 +1,5 @@
 -- =============================================================
--- auth-service — user schema (staging file)
+-- auth-service — migration 001: create the "user" table
 -- Closes WBS task 2.0.3: extract the "user" table into
 -- auth-service's own schema (kiwi_auth_db), per the
 -- database-per-service decision in ADR 0002.
@@ -7,10 +7,9 @@
 -- Source: database/schema.sql (Phase 1 monolith schema, entity #1
 -- of the Task 1.2 ERD). Copied as-is — no new columns, no new logic.
 --
--- Staging note: services/auth-service/backend/ exists as an empty
--- template folder as of 2.1.1. This file will move to
--- services/auth-service/backend/db/schema.sql once that service's
--- backend is actively being built (WBS 2.1.2).
+-- Location: moved here from database/auth-service-user-schema.sql on
+-- 10 Dec 2026 (ADR 0007). Roles: 4 incl. 'customer' (ADR 0006); the live
+-- kiwi_auth_db was updated with ALTER TABLE (constraint user_role_check).
 --
 -- Cross-service note (for later, not acted on now): in the Phase 1
 -- monolith, branch.manager_id, warehouse_location.occupied_by,
@@ -28,6 +27,6 @@ CREATE TABLE "user" (
     name        VARCHAR(100)        NOT NULL,
     email       VARCHAR(150)        NOT NULL UNIQUE,
     password    VARCHAR(255)        NOT NULL,
-    role        VARCHAR(30)         NOT NULL CHECK (role IN ('warehouse_operator', 'supervisor', 'branch_manager')),
+    role        VARCHAR(30)         NOT NULL CHECK (role IN ('warehouse_operator', 'supervisor', 'branch_manager', 'customer')),
     created_at  TIMESTAMP           NOT NULL DEFAULT NOW()
 );
