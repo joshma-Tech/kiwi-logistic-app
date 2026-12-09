@@ -1,6 +1,6 @@
 const pool = require('../db/pool');
 
-class UserRepository {
+class User {
 
     static async findByEmail(email) {
         const result = await pool.query(`SELECT user_id, name, email, password, role from "user"
@@ -9,4 +9,4 @@ class UserRepository {
     }
 }
 
-module.exports = UserRepository;
+module.exports = User;

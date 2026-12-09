@@ -1,13 +1,13 @@
-const UserRepository = require('../repositories/UserRepository');
+const User = require('../models/User');
 
-//Create middleware auth route
+//Create auth router
 const express = require('express');
 const router = express.Router();
 
 router.post('/login', async (req, res) => {
     const { email, password } = req.body;
     console.log(email);
-    const user = await UserRepository.findByEmail(email);
+    const user = await User.findByEmail(email);
     res.status(200).json({ message: 'login received', found: user !== undefined });
 });
 

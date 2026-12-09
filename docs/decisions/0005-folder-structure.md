@@ -1,5 +1,7 @@
 # 0005 — Project Folder Structure
 
+> **Superseded 10 Dec 2026 by ADR 0007:** each service now owns its own `backend/` and `frontend/` (SIMS-style), with an MVC backend (routes → controllers → models, raw SQL). Kept for history.
+
 Closes the folder-structure discussion carried over from Task 2.0 / 2.1.
 Must be in place before WBS 2.1.5 (React login page).
 

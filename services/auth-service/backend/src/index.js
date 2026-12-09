@@ -7,7 +7,7 @@ app.use(express.json());
 
 //Import routers
 const healthRouter = require('./routes/health');
-const authRouter = require('./routes/auth');
+const authRouter = require('./routes/auth.routes');
 
 //Make use of routers
 app.use(healthRouter);

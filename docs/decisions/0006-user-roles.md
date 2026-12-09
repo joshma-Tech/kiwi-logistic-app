@@ -7,7 +7,7 @@ first user is seeded (WBS 2.1.3.4b), and adds the `customer` role
 ## Decision
 
 auth-service has **four** login roles, enforced by the `"user"` table's
-CHECK constraint (`database/auth-service-user-schema.sql`):
+CHECK constraint (`services/auth-service/backend/migrations/001-create-user-table.sql`):
 
 | Role                 | Who                                      | Can do (MVP)                          |
 |----------------------|------------------------------------------|---------------------------------------|
