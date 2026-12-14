@@ -3,7 +3,7 @@
 **A warehouse-first Third-Party Logistics (3PL) web application built for small businesses and electronics retailers in Auckland, New Zealand.**
 
 > **Project Status:** Active Solo Portfolio Build — **Phase 2 (Building `auth-service` end-to-end)**  
-> **Author:** Josh Ma (`joshma-Tech`) · Bachelor of Computer Science Graduate (AUT, Auckland, NZ)
+> **Author:** Josh Ma (`joshma-Tech`)
 
 ---
 
