@@ -8,19 +8,19 @@ async function login(req, res, next) {
 
     //Check if message or password is invalid
     if (!email || !password) {
-        return res.status(400).json({ message: 'Email and password are required!' });
+        return res.status(400).json({ message: "Email and password are required!" });
     }
 
     // Check if user's email is not valid
     const user = await User.findByEmail(email);
     if (!user) {
-        return res.status(401).json({ message: 'Invalid email or password' });
+        return res.status(401).json({ message: "Invalid email or password" });
     }
 
     // Check if user's password is not valid
     const verifyPwd = await bcrypt.compare(password, user.password);
     if (!verifyPwd) {
-        return res.status(401).json({ message: 'Invalid email or password' });
+        return res.status(401).json({ message: "Invalid email or password" });
     }
 
     // Sign the JWT tokens. For SECURITY issue, never sign user.password include hashed here!!!
