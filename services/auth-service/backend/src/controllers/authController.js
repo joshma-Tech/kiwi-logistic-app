@@ -40,4 +40,15 @@ async function login(req, res, next) {
     });
 }
 
-module.exports = { login };
+function me(req, res) {
+    const { user_id, role } = req.user;
+
+    return res.status(200).json({
+        user: {
+            user_id: user_id,
+            role: role
+        }
+    });
+}
+
+module.exports = { login, me };
